@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>제일학원 고등과학 · 마스터</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 32px 20px;
+    }
+    .header { text-align: center; margin-bottom: 32px; }
+    .logo { font-size: 48px; margin-bottom: 10px; }
+    .title { color: #fff; font-size: 22px; font-weight: 900; }
+    .subtitle { color: rgba(255,255,255,0.35); font-size: 12px; font-weight: 600; margin-top: 5px; }
+    .master-badge {
+      display: inline-block; margin-top: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff; font-size: 11px; font-weight: 900;
+      padding: 4px 14px; border-radius: 20px; letter-spacing: .05em;
+    }
+    .section { width: 100%; max-width: 500px; margin-bottom: 24px; }
+    .section-label {
+      color: rgba(255,255,255,0.4); font-size: 11px; font-weight: 900;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 10px; padding-left: 4px;
+    }
+    .grid { display: grid; gap: 12px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    .card {
+      display: block; text-decoration: none;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s;
+    }
+    .card:active { transform: scale(0.95); }
+    .card-inner {
+      padding: 18px 10px 16px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 95px; text-align: center; gap: 5px;
+    }
+    .card-emoji { font-size: 24px; }
+    .card-name { color: #fff; font-size: 11px; font-weight: 900; line-height: 1.2; }
+    .card-badge {
+      color: rgba(255,255,255,0.7); font-size: 9px; font-weight: 900;
+      background: rgba(255,255,255,0.2); padding: 2px 7px; border-radius: 20px;
+    }
+    .c1 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .c2 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .c3 { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .c4 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .c5 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .c6 { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+    .c7 { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+    .c8 { background: linear-gradient(135deg, #10b981, #059669); }
+    .footer { margin-top: 8px; color: rgba(255,255,255,0.15); font-size: 11px; font-weight: 600; }
+
+    @media (max-width: 380px) {
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🔐</div>
+    <div class="title">제일학원 고등과학</div>
+    <div class="master-badge">⭐ MASTER</div>
+    <div class="subtitle" style="margin-top:10px">반을 선택하세요</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">🎓 고2</div>
+    <div class="grid grid-3" id="grid-g2"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">📘 고1</div>
+    <div class="grid grid-5" id="grid-g1"></div>
+  </div>
+
+  <div class="footer">제일학원 고등과학 · 마스터용</div>
+
+  <script>
+    const BASE = 'https://lllllddd5162.github.io';
+
+    // 각 반 마스터 코드
+    const G2 = [
+      { name: '물리학반',   emoji: '⚛️', color: 'c1', path: '/Jeil-science-Physics/',    code: '71207179'  },
+      { name: '화학반',     emoji: '🧪', color: 'c2', path: '/Jeil-science-Chem/',       code: 'arthun0709' },
+      { name: '생명과학반', emoji: '🧬', color: 'c3', path: '/Jeil-science-Biology/',    code: 'shapekim02' },
+    ];
+    const G1 = [
+      { name: '경일반',   emoji: '📏', color: 'c4', path: '/Jeil-science-Kyungil/',     code: '71207179' },
+      { name: '도선반',   emoji: '📐', color: 'c5', path: '/Jeil-science-Dosun1/',      code: '71207179' },
+      { name: '무학반',   emoji: '🔬', color: 'c6', path: '/Jeil-science-Muhak/',       code: '71207179' },
+      { name: '성동1S반', emoji: '🌟', color: 'c7', path: '/Jeil-science-Seongdong1S/', code: '71207179' },
+      { name: '성동1H반', emoji: '📚', color: 'c8', path: '/Jeil-science-Seongdong1H/', code: '01031107' },
+    ];
+
+    function makeCard(cls) {
+      const a = document.createElement('a');
+      a.href = BASE + cls.path + '?code=' + cls.code;
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.className = 'card';
+      a.innerHTML = '<div class="card-inner ' + cls.color + '">'
+        + '<div class="card-emoji">' + cls.emoji + '</div>'
+        + '<div class="card-name">' + cls.name + '</div>'
+        + '<div class="card-badge">MASTER →</div></div>';
+      return a;
+    }
+
+    G2.forEach(c => document.getElementById('grid-g2').appendChild(makeCard(c)));
+    G1.forEach(c => document.getElementById('grid-g1').appendChild(makeCard(c)));
+  </script>
+</body>
+</html>
